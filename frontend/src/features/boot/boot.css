@@ -1,0 +1,46 @@
+.boot {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(120% 80% at 50% 115%, rgba(47, 224, 194, 0.09), transparent 60%),
+    var(--abyss);
+  transition: opacity 500ms var(--ease-out);
+}
+.boot--leave { opacity: 0; pointer-events: none; }
+.boot--leave .boot-inner { transform: translateY(-10px) scale(0.99); }
+.boot-inner { width: min(560px, 88vw); transition: transform 500ms var(--ease-out); }
+.boot-mark { display: block; margin-bottom: 22px; }
+.boot-ring { stroke-dasharray: 80; stroke-dashoffset: 80; animation: draw 1.1s var(--ease-out) forwards; }
+.boot-wave { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw 0.9s 0.45s var(--ease-out) forwards; }
+.boot-dot { opacity: 0; animation: pop 0.4s 1.1s var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.3); transform-origin: 21.5px 10.5px; } to { opacity: 1; transform: scale(1); transform-origin: 21.5px 10.5px; } }
+
+.boot-title {
+  font-size: clamp(2.6rem, 6vw, 4rem); font-stretch: 125%; font-weight: 700; letter-spacing: 0.02em; line-height: 1;
+}
+.boot-title span { font-weight: 250; color: var(--turq); margin-left: 0.18em; }
+.boot-sub { margin-top: 12px; color: var(--ink-2); font-size: var(--fs-14); }
+.boot-device { margin-top: 2px; color: var(--ink-3); font-size: var(--fs-13); }
+.boot-steps { list-style: none; padding: 0; margin: 34px 0 18px; display: grid; gap: 10px; }
+.boot-steps li {
+  display: grid; grid-template-columns: 18px 180px 1fr; align-items: center; gap: 12px;
+  font-size: var(--fs-14); color: var(--ink-3);
+  transition: color var(--t-med);
+}
+.boot-steps li[data-status='ok'], .boot-steps li[data-status='warn'], .boot-steps li[data-status='fail'], .boot-steps li[data-status='running'] { color: var(--ink); }
+.boot-glyph { display: grid; place-items: center; width: 18px; height: 18px; }
+.boot-glyph i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+li[data-status='running'] .boot-glyph i { background: var(--turq); animation: blink 0.9s infinite alternate; }
+li[data-status='ok'] .boot-glyph { color: var(--ok-ink); }
+li[data-status='warn'] .boot-glyph { color: var(--warn); }
+li[data-status='fail'] .boot-glyph { color: var(--crit); }
+@keyframes blink { to { opacity: 0.25; } }
+.boot-detail { color: var(--ink-2); font-size: var(--fs-13); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.boot-bar { height: 2px; background: var(--line); border-radius: 1px; overflow: hidden; }
+.boot-bar i { display: block; height: 100%; background: var(--turq); transform-origin: left; transition: transform 380ms var(--ease-out); }
+.boot-skip { margin-top: 18px; }
+@media (max-width: 560px) {
+  .boot-steps li { grid-template-columns: 18px 1fr; }
+  .boot-detail { grid-column: 2; }
+}

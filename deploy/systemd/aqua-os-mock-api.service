@@ -1,0 +1,20 @@
+[Unit]
+Description=AQUA OS - API simulada (mock, datos DEMO)
+Documentation=file:///opt/aqua-os/docs/API_CONTRACT.md
+After=network.target
+
+[Service]
+Type=simple
+User=aquaos
+Group=aquaos
+StateDirectory=aqua-os-mock
+ExecStart=/usr/bin/node /opt/aqua-os/backend-mock/server.mjs --host 127.0.0.1 --port 8080 --data /var/lib/aqua-os-mock
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

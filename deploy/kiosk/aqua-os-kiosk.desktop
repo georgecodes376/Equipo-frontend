@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AQUA OS (kiosk)
+Comment=Abre AQUA OS a pantalla completa al iniciar sesión
+Exec=/opt/aqua-os/deploy/kiosk/aqua-os-kiosk.sh
+X-GNOME-Autostart-enabled=true
+NoDisplay=false

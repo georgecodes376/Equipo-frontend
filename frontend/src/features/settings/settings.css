@@ -1,0 +1,33 @@
+.st { display: grid; gap: var(--gap); }
+.st-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.st-nav { display: grid; gap: 2px; position: sticky; top: calc(var(--header) + 20px); }
+.st-nav button {
+  display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: transparent;
+}
+.st-nav button b { font-weight: 500; font-size: var(--fs-14); }
+.st-nav button span { font-size: var(--fs-12); color: var(--ink-3); }
+.st-nav button:hover { background: rgba(143, 232, 214, 0.05); }
+.st-nav button[aria-current] { background: var(--trench); border-color: var(--line-2); }
+.st-sec { display: grid; gap: 16px; }
+.st-sec h2 { font-size: var(--fs-18); }
+.st-h2 { margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px 16px; }
+.st-wide { grid-column: 1 / -1; }
+.st-narrow { max-width: 320px; }
+.st-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.st-save { padding-top: 14px; border-top: 1px solid var(--line); }
+.st-switches { display: grid; gap: 12px; }
+.st-kv { max-width: 560px; }
+.st-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.st-row > span { min-width: 160px; color: var(--ink-2); font-size: var(--fs-14); }
+.st-pop { list-style: none; margin: 0; padding: 0; display: grid; }
+.st-pop li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.st-add { max-width: 260px; }
+.st-ranges { max-height: none; }
+.st-num { height: 30px; width: 92px; }
+.st code { font-size: 12px; color: var(--ink); background: rgba(143, 232, 214, 0.08); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 980px) {
+  .st-layout { grid-template-columns: 1fr; }
+  .st-nav { position: static; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}

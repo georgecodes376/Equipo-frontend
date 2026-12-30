@@ -1,0 +1,38 @@
+.al { display: grid; gap: var(--gap); }
+.al-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--trench); }
+.al-sum { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 16px 20px; border-left: 1px solid var(--line); }
+.al-sum:first-child { border-left: 0; }
+.al-sum svg { grid-row: 1 / span 2; }
+.al-sum b { font-size: var(--fs-28); font-weight: 600; font-stretch: var(--wide); line-height: 1.05; }
+.al-sum span { font-size: var(--fs-13); color: var(--ink-2); }
+.al-sum--crit svg { color: var(--crit); }
+.al-sum--warn svg { color: var(--warn); }
+.al-sum--info svg, .al-sum--muted svg { color: var(--ink-3); }
+.al-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.al-cat .select { min-width: 210px; height: 36px; }
+
+.al-timeline { display: grid; gap: 26px; }
+.al-day-label { font-size: var(--fs-13); color: var(--ink-2); font-weight: 600; margin-bottom: 8px; }
+.al-day ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.al-day ol::before { content: ''; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 1px; background: var(--line-2); }
+.al-item {
+  position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 14px; align-items: start;
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.al-item:last-child { border-bottom: 0; }
+.al-mark { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; background: var(--abyss); border: 1px solid var(--line-2); position: relative; z-index: 1; }
+.al-item--critical .al-mark { color: var(--crit); border-color: rgba(229, 72, 77, 0.5); }
+.al-item--warning .al-mark { color: var(--warn); border-color: rgba(251, 179, 21, 0.45); }
+.al-item--info .al-mark { color: var(--ink-2); }
+.al-item--resolved { opacity: 0.68; }
+.al-item--resolved .al-mark { color: var(--ink-3); border-color: var(--line); }
+.al-body { display: grid; gap: 4px; min-width: 0; }
+.al-title { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.al-title b { font-weight: 600; }
+.al-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+@media (max-width: 900px) {
+  .al-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-sum:nth-child(3) { border-left: 0; }
+  .al-sum:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}

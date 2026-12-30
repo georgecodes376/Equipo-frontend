@@ -1,0 +1,9 @@
+{
+  "dataSource": "demo",
+  "apiBaseUrl": "/api/v1",
+  "streamPath": "/stream",
+  "pollIntervalMs": 5000,
+  "kiosk": false,
+  "bootScreen": true,
+  "deviceLabel": "Acuario del laboratorio"
+}

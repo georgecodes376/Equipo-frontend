@@ -1,0 +1,9 @@
+{
+  "dataSource": "api",
+  "apiBaseUrl": "http://127.0.0.1:8080/api/v1",
+  "streamPath": "/stream",
+  "pollIntervalMs": 5000,
+  "kiosk": true,
+  "bootScreen": true,
+  "deviceLabel": "Acuario del laboratorio"
+}

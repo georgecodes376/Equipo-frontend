@@ -1,0 +1,20 @@
+[Unit]
+Description=AQUA OS - interfaz web local
+Documentation=file:///opt/aqua-os/docs/LINUX.md
+After=network.target
+
+[Service]
+Type=simple
+User=aquaos
+Group=aquaos
+ExecStart=/usr/bin/python3 -m http.server 4173 --bind 127.0.0.1 --directory /opt/aqua-os/frontend/dist
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/aqua-os/frontend/dist
+
+[Install]
+WantedBy=multi-user.target
